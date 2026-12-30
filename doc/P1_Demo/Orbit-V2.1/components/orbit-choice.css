@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  --accent: var(--green, #128361);
+}
+* {
+  box-sizing: border-box;
+}
+fieldset,
+legend {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+legend {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+small {
+  display: inline-block;
+  margin-left: 8px;
+  background: #f0f1f7;
+  color: #626983;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  vertical-align: 1px;
+  font-weight: 500;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+label,
+.write {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #e1e4ed;
+  border-radius: 7px;
+  padding: 9px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+label:hover,
+.write:hover {
+  border-color: #84bea8;
+}
+input {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+label:has(:checked),
+.write:has(:checked) {
+  background: #ecf8f2;
+  border-color: #62a98f;
+  color: #156748;
+}
+label:has(:focus-visible),
+.write:focus-within {
+  outline: 2px solid #76bd9e48;
+  border-color: var(--accent);
+}
+.write {
+  margin-top: 7px;
+  padding: 0 11px;
+  cursor: text;
+}
+input[type="text"] {
+  height: 38px;
+  padding: 7px 0;
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  color: inherit;
+  cursor: text;
+}
+input::placeholder {
+  color: #858ba0;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--accent);
+  font: inherit;
+  padding: 4px 1px;
+}
+:host([compact]) .choices {
+  grid-template-columns: 1fr;
+}
+:host([compact]) label {
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+:host([compact]) legend {
+  font-size: 13px;
+  color: #545a78;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags:not(:empty) {
+  margin-top: 7px;
+}
+.tags button {
+  border-radius: 7px;
+  background: #e0f3e9;
+  font-size: 13px;
+  padding: 5px 9px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  label {
+    padding: 9px 7px;
+    gap: 6px;
+  }
+  .choices {
+    gap: 6px;
+  }
+  input[type="text"] {
+    font-size: 14px;
+  }
+  legend {
+    font-size: 14px;
+  }
+}

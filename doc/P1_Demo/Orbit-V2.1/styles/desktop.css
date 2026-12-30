@@ -1,0 +1,305 @@
+/* Desktop frame, shared by conversations, collaboration and group settings. */
+:root {
+  --ink: #202125;
+  --muted: #797b84;
+  --line: #e9e9ee;
+  --green: #128361;
+  --mint: #e6f6ef;
+  --chrome: #f2f3f7;
+  --blue: #3c6056;
+  --tint: #e6f4ef;
+}
+.primary, .primary:disabled {
+  background: #1d1e21;
+  border-radius: 7px;
+  font-weight: 500;
+}
+.primary:hover:not(:disabled) { background: #35373b; }
+button:focus-visible { outline: 2px solid #61ad95; }
+.logo svg rect { fill: #18ba86; }
+.shell {
+  flex-direction: column;
+  background: linear-gradient(108deg,#efeffb 0%,#ebeff8 49%,#edf0f3 100%);
+  padding: 0 7px 7px;
+}
+.desktopBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 27%) minmax(0, 1fr);
+  align-items: center;
+  height: 41px;
+  padding: 0 8px 0 10px;
+  flex: none;
+}
+.deskBrand, .deskAccount, .userLabel { display: flex; align-items: center; gap: 8px; }
+.deskBrand .logo { font-size: 18px; letter-spacing: -.65px; }
+.deskBrand svg { width: 23px; height: 23px; }
+.deskBrand small { font: 500 10px/1 system-ui, sans-serif; letter-spacing: .25px; }
+.deskSearch {
+  background: #ffffffcf;
+  border: 1px solid #dfe1e9;
+  color: #777b86;
+  border-radius: 8px;
+  padding: 4px 9px;
+  line-height: 18px;
+  font-size: 12px;
+  gap: 7px;
+}
+.deskSearch:hover { background: white; border-color: #bcbfca; }
+.deskSearch kbd { font-size: 11px; line-height: 16px; margin-left: auto; border: none; }
+.deskAccount { justify-content: flex-end; gap: 5px; }
+.deskAccount .icon { padding: 6px; color: #60626d; }
+.deskAccount small { font-size: 11px; }
+.userLabel { font-size: 12px; gap: 5px; font-weight: 500; padding-inline: 4px; }
+.deskPanes {
+  display: flex;
+  gap: 6px;
+  min-height: 0;
+  flex: 1;
+}
+.deskPanes > :is(.side, .center, .details) {
+  border: 1px solid #1a233412;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px #25253504;
+}
+.deskPanes .center { container: workspace / inline-size; background: #fff; }
+.deskPanes .side {
+  flex-direction: row;
+  background: #fcfcfe;
+  width: clamp(246px, 20.5vw, 316px);
+  padding: 0;
+}
+.deskPanes .side.railOnly { width: auto; }
+.railOnly .deskRail { border-right: 0; }
+.deskRail {
+  flex: none;
+  width: 49px;
+  border-right: 1px solid #ededf1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 8px;
+  background: #fafafd;
+}
+.deskRail .icon { margin-bottom: 5px; }
+.railItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 39px;
+  padding: 7px 0 5px;
+  font-size: 10px;
+  color: #626571;
+  position: relative;
+  border-radius: 8px;
+}
+.railItem.current { background: #ebecf1; color: #15161a; font-weight: 600; }
+.railItem.current i svg { stroke-width: 2.3; }
+.railItem b {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  min-width: 16px;
+  height: 16px;
+  line-height: 14px;
+  border-radius: 12px;
+  font-weight: 550;
+  background: #dd4550;
+  border: 1px solid white;
+  color: white;
+  font-size: 10px;
+}
+.roomList { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.roomHead {
+  height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 14px;
+}
+.roomHead b { font-weight: 600; }
+.roomHead .primary { margin-left: auto; padding: 4px; border-radius: 6px; }
+.roomList .list { padding: 2px 7px; scrollbar-width: thin; }
+.side .roomList .group { padding: 10px 7px; gap: 8px; border-radius: 7px; }
+.side .roomList .group.active { color: #1b1e29; background: #eeeff5; }
+.side .group b { font-size: 13px; }
+.side .group .between { gap: 4px; }
+.side .group .mosaic { gap: 1px; padding: 1px; border-radius: 8px; }
+.side .group .mosaic svg { width: 14px; height: 14px; }
+.side .group time { font-size: 10px; color: #8a8d97; }
+.side .group .sub { font-size: 11px; margin-top: 2px; color: #747681; }
+.shell .center .bar, .shell .details .bar {
+  border-bottom: 1px solid var(--line);
+  height: 47px;
+  padding: 0 13px 0 18px;
+}
+.shell .center .bar { justify-content: flex-start; gap: 14px; }
+.shell .center .bar h2 { font-size: 15px; letter-spacing: 0; font-weight: 600; }
+.roomName { gap: 8px; }
+.roomName .memberCount { font-size: 11px; }
+.groupTools { gap: 2px; margin-left: auto; flex: none; }
+.groupTools .icon, .groupTools .link { border-radius: 6px; color: #5c606b; }
+.groupTools .link { color: #191c21; background: #f1f2f5; }
+.shell .tabs {
+  display: flex;
+  gap: 3px;
+  padding: 0 0 0 13px;
+  border-bottom: none;
+  position: relative;
+}
+.shell .tabs::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 17px;
+  width: 1px;
+  background: #e4e5e9;
+}
+.shell .tabs button {
+  padding: 5px 9px;
+  font-size: 13px;
+  border-bottom: none;
+  border-radius: 6px;
+  color: #676a74;
+  gap: 5px;
+}
+.shell .tabs button i svg { width: 14px; height: 14px; }
+.shell .tabs button:hover { background: #f6f6f8; }
+.shell .tabs button.active { background: #eeeff3; color: #191b1f; font-weight: 550; }
+.shell .tabs small { font-size: 11px; line-height: 16px; min-width: 16px; background: #eeeff2; }
+.shell .tabs .active small { background: #fff; color: #41444d; }
+.shell .details { width: clamp(245px, 19.5vw, 310px); background: #fdfdfe; }
+.shell .details .bar h3 { font-size: 14px; font-weight: 600; }
+.shell .details .list { padding: 0 14px 16px; }
+.shell .details .caption { font-weight: 500; font-size: 12px; color: #797b85; margin: 13px 2px 6px; }
+.shell .details .member { padding: 7px 3px; gap: 9px; }
+.shell .details .member > svg { width: 30px; height: 30px; border-radius: 50% !important; }
+.shell .details .member b { font-size: 13px; }
+.shell .details .member small { font-size: 11px; }
+.shell .details .pill { font-size: 11px; gap: 4px; }
+.shell .details .workspace { padding: 9px 10px; background: #f6f6f9; border: 1px solid var(--line); }
+.shell .details .workspace b { font-size: 12px; font-weight: 400; }
+.shell .badge { font-size: 10px; color: #456659; background: #e8f3ed; padding: 2px 5px; }
+.shell .running, .shell .laneJoin:hover { background-color: var(--mint); color: var(--green); }
+.shell .pill.running, .shell .workStatus.running { background: none; }
+.shell .workStatus.running { color: var(--green); }
+.shell .collabSpace { background: #f7f7f9; }
+.shell .boardTools { padding-block: 8px; }
+.shell .phaseFilter { font-size: 12px; font-weight: 500; padding-block: 5px; }
+.shell .phaseFilter:not([aria-pressed=true]) { border: 1px solid #ebebf0; }
+.shell .boardTools .primary { padding: 6px 10px; font-size: 12px; }
+.shell .entryPerson svg { border-radius: 50% !important; }
+.shell .boardEntry { border-radius: 8px; }
+.shell .laneTitle { font-size: 14px; }
+.shell .entryBody strong { font-weight: 500; }
+.shell .miniRing { background: conic-gradient(#219471 var(--fraction), #dcdfe6 0); }
+.shell .laneSymbol { background: #e9e8fa; color: #685eb0; }
+.shell .laneSymbol.parallelMark { background: #fbecd9; color: #bd6920; }
+
+/* Secondary views use the same compact toolbar and surfaces. */
+.shell .pane:not(.collabSpace) { background: #fafafb; }
+.shell .pagehead { align-items: flex-start; }
+.shell .pagehead .primary { font-size: 13px; padding: 7px 11px; }
+.shell .taskrow > svg, dialog .asker > svg, dialog .member > svg { border-radius: 50% !important; }
+.shell .taskrow:hover { border-color: #d2d6df; background: white; }
+.shell .memo p { margin-top: 4px; }
+.shell .empty p { font-size: 13px; }
+.shell .memo .icon { padding: 5px; }
+.inboxSummary { display: flex; align-items: center; gap: 7px; color: #727680; font-size: 12px; margin-bottom: 12px; }
+.inboxSummary span { background: #edeef1; border-radius: 5px; padding: 0 6px; }
+dialog { font-size: 14px; }
+dialog h2 { font-size: 16px; }
+dialog label.field { font-size: 13px; }
+dialog .primary, dialog .outline { font-size: 13px; }
+dialog .intervene, dialog .advance, dialog .badge { background-color: var(--mint); color: #17674e; }
+dialog .running { background-color: var(--mint); color: var(--green); }
+dialog .workStatus { background-color: transparent; }
+dialog .busyMark { border-color: #b1dacd; border-top-color: var(--green); border-left-color: var(--green); }
+dialog .stepNumber { background: #f2f2f5; color: #666b76; }
+dialog .workItem:has(.running) .stepNumber { background: var(--green); color: white; }
+dialog .branchJob { align-items: center; }
+dialog .branches section { background: #f8f8fa; }
+dialog footer { z-index: 2; }
+@media (min-width: 761px) {
+  dialog:is([data-watch], .questions, :has(#gname, #goal, .simulateRow)) {
+    inset: 41px 7px 7px auto;
+    margin: 0;
+    height: calc(100dvh - 48px);
+    max-height: none;
+    width: min(600px, 68vw);
+    border-radius: 10px;
+    scrollbar-width: thin;
+    box-shadow: -6px 0 32px #151e4318;
+  }
+  dialog:is([data-watch], .questions, :has(#gname, #goal, .simulateRow))::backdrop {
+    background: #1519271e;
+    backdrop-filter: none;
+  }
+  dialog:is([data-watch], .questions, :has(#gname, #goal, .simulateRow)) form { padding: 0 22px 17px; }
+  dialog:is([data-watch], .questions, :has(#gname, #goal, .simulateRow)) form > header {
+    margin: 0 -22px 20px;
+    padding: 8px 14px 8px 22px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    background: white;
+    top: 0;
+    z-index: 3;
+  }
+}
+
+/* Chat uses neutral surfaces and the same active colour as the columns. */
+.shell .pinnedWork { background: #fbfbfc; border-color: #ececf0; }
+.shell .workTitle > i, .shell .workTitle:hover b { color: #4b615d; }
+.shell .track i { background: #39ab86; }
+.shell .busyMark { border-color: #b1dacd; border-top-color: var(--green); border-left-color: var(--green); }
+.shell .workTag:has(.running), .shell .advance:not(.entryState .advance),
+.shell .intervene { background: var(--mint); color: #166d54; }
+.shell .workTag:has(.running):hover, .shell .intervene:hover { background: #d3eddf; }
+.shell .workTag .backlog { color: #64746e; border-left-color: #beded0; }
+.shell .workTag:has(.running) .backlog { color: #4b685e; }
+.shell .stream { padding-inline: clamp(16px, 1.9vw, 36px); }
+.shell .msg .bubble { text-wrap: pretty; }
+.shell .mine .bubble { background: #f1f1f3; border-radius: 12px; }
+.shell .mention { color: #257363; }
+.shell .toMe, .shell .ref, .shell .contextBar, .shell .joinTask:hover { color: #186b52; background: #ebf6f1; }
+.shell .compose { border: 1px solid #dedfe5; box-shadow: 0 2px 10px #151e4310; border-radius: 14px; }
+.shell .compose:focus-within { border-color: #aaaeb9; box-shadow: 0 3px 12px #151e4310; }
+.shell .compose .mode { color: #42464f; background: #f4f4f6; }
+.shell .compose .joinTask, .shell .compose .examples { color: #50545e; }
+.shell .compose .send { border-radius: 50%; }
+.shell .send:disabled { background: #a7abb2; }
+.shell .pinRow.selected { border-color: #acdac7; }
+.shell .pinActions .textBtn { color: #216f55; }
+.shell .senderAvatar svg { border-radius: 50% !important; }
+
+@media (max-width: 1080px) {
+  .shell .details { width: min(300px, 90vw); }
+  .deskPanes .shade { background: #1f253329; }
+}
+@container workspace (max-width: 630px) {
+  .shell .center .bar { gap: 8px; padding: 0 10px; }
+  .roomName .memberCount { display: none; }
+  .shell .tabs { padding-left: 6px; }
+  .shell .tabs button { padding: 5px 7px; }
+}
+@container workspace (max-width: 500px) {
+  .shell .center .bar:has(.tabs) { flex-wrap: wrap; height: auto; row-gap: 3px; padding: 5px 9px 8px; }
+  .roomName { flex: 1; }
+  .roomName .memberCount { display: inline; }
+  .shell .tabs { order: 3; width: 100%; justify-content: flex-start; padding: 0; }
+  .shell .tabs::before { display: none; }
+  .shell .tabs button { padding: 4px 10px; gap: 5px; }
+  .shell .tabs button i { display: inline-flex; }
+  .shell .phaseFilter { padding-inline: 5px; }
+}
+@media (max-width: 760px) {
+  .shell { padding: 0; }
+  .desktopBar { height: 36px; padding: 0 10px; grid-template-columns: auto 1fr auto; gap: 8px; }
+  .deskBrand small, .deskAccount small, .deskSearch kbd, .userLabel { display: none; }
+  .deskBrand .logo { font-size: 16px; }
+  .deskBrand svg { width: 20px; height: 20px; }
+  .deskSearch { justify-self: center; width: min(100%, 240px); font-size: 11px; gap: 5px; padding: 3px 8px; }
+  .deskPanes .side { width: min(300px, 91vw); }
+  .deskPanes .center { border: 0; border-radius: 0; }
+}

@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+orbit-choice {
+  margin-top: 18px;
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--line, #e9eaf0);
+  margin-top: 20px;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  z-index: 2;
+}
+button {
+  border: 0;
+  background: none;
+  color: #565c71;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 7px;
+  padding: 9px 14px;
+}
+button:hover {
+  background: #f4f5fa;
+}
+.submit {
+  background: #1d1e21;
+  color: white;
+}
+.submit:hover {
+  background: #35373b;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+small {
+  font-size: 12px;
+  color: #767d8e;
+  margin-right: auto;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  button {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  footer {
+    gap: 4px;
+  }
+}

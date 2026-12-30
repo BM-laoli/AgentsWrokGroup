@@ -1,0 +1,201 @@
+
+/* Address people directly from the conversation. */
+button.mention,
+.chatName {
+  display: inline;
+  padding: 0;
+  border-radius: 4px;
+  font: inherit;
+  vertical-align: baseline;
+}
+button.mention {
+  color: var(--blue);
+  font-weight: 550;
+}
+.chatName {
+  font-weight: 600;
+  color: var(--ink);
+  flex: 0 1 auto;
+}
+button.mention:hover,
+.chatName:hover {
+  color: #4147d7;
+  background: var(--tint);
+}
+.intervene {
+  border-radius: 7px;
+  background: var(--tint);
+  color: #464ccc;
+  font-weight: 550;
+  font-size: 13px;
+  gap: 5px;
+  padding: 6px 11px;
+}
+.intervene:hover {
+  background: #dfe1ff;
+}
+.compose .joinTask {
+  color: #5155c3;
+  gap: 5px;
+  font-size: 13px;
+  padding: 6px 9px;
+  margin-left: 3px;
+}
+.compose .joinTask:hover {
+  background: var(--tint);
+}
+.compose .directed {
+  color: var(--blue);
+  font-size: 13px;
+  gap: 4px;
+}
+.compose .directed::after {
+  content: "派单";
+}
+.contextBar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 4px 4px 4px 10px;
+  gap: 8px;
+  border-radius: 9px;
+  background: #f2f3ff;
+  font-size: 13px;
+  color: #484dad;
+}
+.contextBar small {
+  color: #616784;
+}
+.contextBar b {
+  font-weight: 550;
+}
+.respond,
+.answered {
+  margin-top: 6px;
+}
+.answered {
+  display: block;
+}
+.simulateRow {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.ref {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .compose .joinTask {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .compose .directed i,
+  .compose .joinTask i {
+    display: none;
+  }
+  .msg .title .chatName {
+    display: block;
+  }
+}
+@media (max-width: 380px) {
+  .compose .mode i:first-child {
+    display: none;
+  }
+  .compose .mode {
+    margin-left: 1px;
+    padding-inline: 5px;
+  }
+}
+
+/* The selection stays pinned while the conversation scrolls. */
+.pinnedWork {
+  flex: none;
+  padding: 9px clamp(18px, 1.9vw, 36px) 10px;
+  background: #fafbff;
+  border-bottom: 1px solid #e6e8f2;
+}
+.workStrip {
+  max-width: 875px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 5px;
+}
+.workTitle {
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 2px 0;
+  font-size: 14px;
+  gap: 8px;
+}
+.workTitle > i,
+.workTitle:hover b {
+  color: var(--blue);
+}
+.workTitle:hover {
+  background: none;
+}
+.workTitle b {
+  font-weight: 600;
+}
+.workTitle .status {
+  flex: none;
+}
+.workStrip .meter {
+  grid-row: 2;
+  grid-column: 1;
+  margin: 0;
+  gap: 10px;
+}
+.workStrip .meter small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.workTools {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.jumpChat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 4px;
+  color: #616982;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.jumpChat:hover, .jumpChat[aria-expanded="true"] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.workStrip .intervene {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.stream .msg {
+  scroll-margin: 15px;
+}
+@media (min-width: 761px) and (max-width: 1190px) {
+  .workStrip, .workTools { column-gap: 6px; }
+  .jumpChat .stack { display: none; }
+}
+@media (max-width: 760px) {
+  .pinnedWork { padding: 6px 14px 8px; }
+  .workStrip { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
+  .workTitle { grid-area: 1 / 1 / 2 / -1; font-size: 13px; gap: 6px; }
+  .workStrip .meter { grid-column: 1; gap: 6px; }
+  .workTools { grid-row: 2; grid-column: 2; gap: 5px; }
+  .workStrip .intervene { padding: 5px 7px; }
+  .workTools .textBtn i, .workTools .intervene i { display: none; }
+  .workTools .textBtn, .jumpChat { padding: 5px 4px; }
+}
+@media (max-width: 410px) {
+  .jumpChat .stack { display: none; }
+}

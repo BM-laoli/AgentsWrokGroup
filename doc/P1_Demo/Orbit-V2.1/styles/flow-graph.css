@@ -1,0 +1,191 @@
+.fgWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  color: #25262c;
+  background: #fafbfc;
+}
+.fgScroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background-image: radial-gradient(#dadfe6 .8px, transparent 1px);
+  background-size: 16px 16px;
+  background-attachment: local;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ced3dc transparent;
+  cursor: grab;
+}
+.fgScroll:active { cursor: grabbing; }
+.fgArea { position: relative; margin: auto; overflow: hidden; }
+.fgMap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  user-select: none;
+}
+.fgMap > svg { pointer-events: none; }
+.fgWire { stroke-width: 1.75; stroke-linecap: round; }
+.fgWire[data-paint=future] { stroke-dasharray: 4 5; }
+.fgWire[data-paint=current] { stroke-width: 2.25; }
+.fgWire.fgPreviewed { stroke: #7959c5; stroke-width: 2.4; stroke-dasharray: none; marker-end: url(#fg-preview); }
+.fgEdge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 9px;
+  font-size: 11px;
+  line-height: 16px;
+  color: #666e80;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #dce0e9;
+}
+.fgEdge:active:not(:disabled) { transform: translate(-50%, -50%); }
+.fgEdge[data-paint=current], .fgEdge[data-paint=taken] { color: #167555; background: #e5f6f0; border-color: #a5ddca; }
+.fgEdge[data-paint=history], .fgEdge:hover, .fgEdge.fgPreviewed {
+  color: #6a45b7;
+  background: #f3efff;
+  border-color: #d4c5fa;
+}
+.fgNode {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid #dce0e8;
+  box-shadow: 0 1px 2px #1d234208, 0 3px 9px #363c5e05;
+}
+.fgNode[data-state=running] {
+  border-color: #46b591;
+  box-shadow: 0 0 0 3px #47c59d1a, 0 2px 7px #168d6012;
+}
+.fgNode[data-state=review], .fgNode[data-state=asking] {
+  border-color: #d59b51;
+  box-shadow: 0 0 0 3px #fdf1d9;
+}
+.fgNode[data-state=possible], .fgNode[data-state=bypassed] { border-style: dashed; }
+.fgNode[data-state=bypassed] { opacity: .74; }
+.fgNode:has(.fgKind) { border-color: #d0c8ec; background: #fcfbff; }
+.fgNode:has(.fgKind)[data-state=review] { border-color: #d59b51; }
+.fgNode:hover { box-shadow: 0 2px 10px #19244514; }
+.fgRead {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 4px;
+  padding: 9px 12px;
+  flex: 1;
+  width: 100%;
+  border-radius: 10px;
+}
+.fgRead:hover { background: #69779807; }
+.fgHead, .fgActor, .fgFoot, .fgStatus, .fgDatum, .fgDock, .fgActions, .fgLegend, .fgWait {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.fgHead { margin-bottom: 2px; color: #262831; }
+.fgHead b { font-weight: 600; font-size: 14px; line-height: 22px; }
+.fgHead .fgActor { margin-left: auto; flex: 0 2 auto; }
+.fgHead .fgActor + .fgStatus { margin-left: 0; }
+.fgNo { font: 500 12px/1 system-ui,sans-serif; color: #808897; font-variant-numeric: tabular-nums; }
+.fgKind { font: 650 10px/18px system-ui,sans-serif; padding: 0 5px; color: #7252b9; background: #ebe5fd; border-radius: 4px; }
+.fgStatus {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+  gap: 4px;
+  color: #7b8090;
+}
+.fgStatus[data-state=running] { color: #0b7c58; }
+.fgStatus[data-state=review], .fgStatus[data-state=asking], .fgStatus[data-state=paused] { color: #af650d; }
+.fgStatus[data-state=done] { color: #5662b4; }
+.fgStatus[data-state=cancelled] { color: #b3474b; }
+.fgDatum { line-height: 18px; font-size: 12px; color: #525b6b; }
+.fgDatum > span:first-child { flex: none; font-size: 11px; color: #7b8292; }
+.fgFoot {
+  border-top: 1px solid #eef0f4;
+  padding: 5px 12px;
+  height: 35px;
+  justify-content: space-between;
+  color: #515765;
+}
+.fgNode[data-state=running] .fgFoot { background: #effaf6; border-radius: 0 0 10px 10px; border-color: #dcefe9; }
+.fgActor { gap: 4px; font-size: 12px; color: #444b57; }
+.fgActor svg { border-radius: 50% !important; }
+.fgFoot small { font-size: 11px; }
+.fgWrap .fgFoot .advance {
+  padding: 3px 6px;
+  margin-right: -4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #12694f;
+  background: transparent;
+  line-height: 18px;
+}
+.fgWrap .fgFoot .advance:hover { background: #d8f1e7; }
+.fgDock {
+  flex: none;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-top: 1px solid #e9ebef;
+  background: #fff;
+}
+.fgLegend { gap: 12px; color: #737a88; font-size: 11px; }
+.fgLegend span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 19px;
+  margin-right: 5px;
+  border-top: 2px solid #36a884;
+}
+.fgLegend span:last-child::before { border-top: 2px dashed #acb5c4; }
+.fgActions { gap: 2px; color: #505665; }
+.fgActions button { padding: 6px 8px; gap: 5px; font-size: 12px; line-height: 15px; border-radius: 6px; }
+.fgActions [data-fg-view=reset] { font-variant-numeric: tabular-nums; width: 46px; }
+.fgActions [data-fg-view=decision] { margin-right: 6px; }
+.fgPreview {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 8px;
+  z-index: 1;
+  padding: 5px 12px;
+  color: #6647ac;
+  background: #f5f1ff;
+  border: 1px solid #d0bfef;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px #3b246610;
+}
+.fgPreview:hover { background: #ece5fd; }
+.fgPreview:active:not(:disabled) { transform: translateX(-50%); }
+.fgInspection .fgHead { margin: 8px 0; }
+.fgInspection h3, .fgInspection dd { overflow-wrap: anywhere; }
+.fgInspection dt { color: var(--muted); font-size: 12px; margin: 14px 0 3px; }
+.fgInspection dd { margin: 0; white-space: pre-wrap; line-height: 1.7; }
+.fgOtherJobs > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #ededf2;
+  font-size: 13px;
+}
+.fgOtherJobs small { text-align: right; }
+.fgWait { color: #83652b; background: #fffaef; padding: 8px; border-radius: 7px; font-size: 13px; }
+@container (max-width: 535px) {
+  .fgLegend { display: none; }
+  .fgDock { padding-inline: 5px; justify-content: center; }
+  .fgActions button { padding-inline: 6px; }
+}

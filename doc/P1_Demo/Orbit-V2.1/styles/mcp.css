@@ -1,0 +1,74 @@
+/* Shared MCP catalog and per-Agent selection */
+.mcpLine {
+  display:grid; align-items:center;
+  grid-template-columns:minmax(200px,1.6fr) minmax(160px,1fr) minmax(105px,.65fr) 58px 30px;
+  gap:18px; padding-inline:20px; color:var(--muted);
+}
+#mcpList .mcpLine { border-bottom:1px solid #eff0f3; padding-block:13px; }
+.mcpLine:hover:not(.rosterHead) { background:#fbfbfc; }
+.mcpName,.mcpOption,.mcpMembers { display:flex; align-items:center; gap:11px; min-width:0; text-align:left; font-size:13px; }
+.mcpName { justify-content:flex-start; padding:2px 0; }
+.mcpMembers { width:fit-content; max-width:100%; padding:5px; margin-left:-5px; gap:7px; color:#636876; }
+.mcpMembers .stack { display:flex; align-items:center; }
+.mcpMembers .stack:empty { display:none; }
+.mcpMembers .stack svg+svg { margin-left:-5px; }
+.mcpName b,.mcpOption b { font-size:14px; font-weight:550; color:var(--ink); }
+.mcpName small,.mcpOption small,.mcpTransport small { margin-top:3px; font-size:12px; }
+.mcpLine div.mcpTransport { min-width:0; color:#484b54; font-size:13px; }
+.mcpLine .mcpName:hover { background:transparent; color:var(--green); }
+.mcpLibrary .demoNote { margin:18px 20px; }
+.mcpMark {
+  display:inline-grid; place-items:center; width:35px; height:35px; flex:none;
+  color:#387361; background:#e8f6f0; border-radius:10px;
+}
+.mcpMark[data-symbol=folder-open] { color:#a16514; background:#fff1dc; }
+.mcpMark[data-symbol=git-branch] { color:#3b3b47; background:#ecedf2; }
+.mcpMark[data-symbol=book-marked] { color:#4f60af; background:#eef1ff; }
+.mcpMark[data-symbol=panels-top-left] { color:#714cad; background:#f2ebfd; }
+.mcpOptions { margin-top:14px; }
+.mcpOption { padding:13px 2px; gap:12px; cursor:pointer; border-bottom:1px solid var(--line); }
+.mcpOption:has(input:disabled) { cursor:default; }
+.mcpOption input { flex:none; margin:0 3px 0 0; width:16px; height:16px; accent-color:#148360; }
+.mcpOption > small { margin:0; }
+.disabledService :is(.mcpMark,.grow,.mcpTransport) { color:#92969f; filter:grayscale(1); }
+.mcpDialog { width:min(680px,94vw); }
+.mcpDialog .demoNote { margin-top:12px; }
+.mcpDialog footer .danger { margin-right:auto; padding-inline:3px; font-size:13px; }
+.jsonBox { border:1px solid #dfe2e7; border-radius:10px; overflow:hidden; }
+.jsonBox:focus-within { border-color:#7ab5a1; }
+.jsonTools { display:flex; align-items:center; justify-content:space-between; padding:6px 10px 6px 15px; background:#f6f7fa; border-bottom:1px solid var(--line); }
+.jsonTools label { font:600 12px Consolas,monospace; color:#525968; }
+.jsonTools button { font-size:12px; color:#416655; }
+.jsonArea { display:flex; height:clamp(195px,46vh,440px); background:#fdfdfe; }
+.jsonArea pre,.jsonArea textarea#mcpJson {
+  height:100%; white-space:pre; font:13px/22px Consolas,"Microsoft YaHei",monospace; tab-size:2;
+  padding:13px; border:0; border-radius:0; margin:0; outline:none; box-shadow:none;
+}
+.jsonArea pre { color:#959da9; background:#f6f7fa; overflow:hidden; text-align:right; user-select:none; padding-bottom:38px; flex:none; }
+.jsonArea textarea#mcpJson { min-width:0; flex:1; resize:none; color:#223545; background:transparent; overflow:auto; }
+@media(max-width:480px) {
+  .mcpDialog form { padding:14px; }
+  .mcpDialog footer button { padding-inline:9px; }
+  .jsonArea pre,.jsonArea textarea#mcpJson { font-size:12px; padding-inline:7px; }
+}
+@container workspace (max-width:735px) {
+  .mcpLine { grid-template-columns:minmax(0,1fr) 100px 46px 28px; gap:10px; padding-inline:13px; }
+  .mcpLine .mcpTransport { display:none; }
+}
+@container workspace (max-width:480px) {
+  .mcpLine { grid-template-columns:minmax(0,1fr) 45px 35px 28px; gap:7px; font-size:12px; }
+  .mcpMembers .stack { display:none; }
+  .mcpLibrary .libraryTools .agentSearch { flex:1 1 135px; width:auto; }
+  .mcpLibrary .libraryTools .primary { flex:none; padding-inline:8px; }
+  .mcpName { gap:8px; }
+}
+@media (max-width:560px) {
+  #configTabs button { padding-inline:4px; font-size:12px; }
+  #configTabs button :is(i,small) { display:none; }
+  .mcpOption { gap:9px; }
+  .mcpOption > small { max-width:78px; }
+}
+@media (max-width:360px) {
+  #configTabs button { padding-inline:2px; font-size:11px; }
+  .shell .tabs[aria-label="Agent 管理页面"] button { padding-inline:6px; }
+}

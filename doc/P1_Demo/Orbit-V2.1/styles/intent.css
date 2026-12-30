@@ -1,0 +1,140 @@
+/* Direct messages, clarification and reversible decisions */
+.senderAvatar {
+  padding: 0;
+  border-radius: 50%;
+}
+.senderAvatar:hover {
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.intentHint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 4px 7px;
+  font-size: 12px;
+  color: #257359;
+}
+.compose .examples {
+  color: #60657d;
+  font-size: 12px;
+  padding: 7px 9px;
+  margin-left: 2px;
+}
+.compose .sample {
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px 10px;
+}
+.compose .sampleMore {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  margin-top: 4px;
+  color: #206c55;
+}
+.receipt,
+.offer {
+  display: flex;
+  align-items: center;
+  gap: 5px 10px;
+  margin-top: 6px;
+  max-width: 100%;
+  width: fit-content;
+  flex-wrap: wrap;
+}
+.receipt {
+  background: #f7f8fc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.receiptState,
+.taskLink,
+.routeActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.receiptState {
+  color: #207360;
+  font-weight: 550;
+}
+.taskLink {
+  color: #206c55;
+  padding: 4px 2px;
+  min-width: 0;
+  max-width: min(100%, 255px);
+}
+.routeActions {
+  gap: 7px;
+}
+.routeActions .textBtn {
+  gap: 3px;
+}
+.routeActions .textBtn:last-child {
+  color: #216b57;
+}
+.routing {
+  margin-top: 9px;
+  width: min(100%, 475px);
+  padding: 15px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e0e2e5;
+  box-shadow: 0 2px 9px #20337108;
+}
+.routeFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+}
+.routeFooter button {
+  padding: 7px 15px;
+  font-size: 13px;
+}
+.compose .joinTask {
+  color: #616780;
+}
+@media (max-width: 760px) {
+  .senderAvatar svg { width: 31px; height: 31px; }
+  .routing {
+    padding: 11px;
+    margin-left: -39px;
+    width: calc(100% + 39px);
+  }
+  .compose .examples {
+    padding: 6px;
+  }
+  .receipt {
+    gap: 3px 9px;
+    padding: 6px 9px;
+  }
+  .receipt .taskLink {
+    max-width: 100%;
+  }
+  .routeActions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    border-top: 1px solid #e9eaf3;
+    padding-top: 3px;
+  }
+}
+@media (max-width: 360px) {
+  .compose:has(.joinTask) .examples {
+    padding-inline: 3px;
+  }
+  .compose:has(.joinTask) .mode i {
+    display: none;
+  }
+  .compose:has(.joinTask) .icon {
+    padding-inline: 3px;
+  }
+  .compose:has(.joinTask) :is(.mode, .joinTask, .examples) {
+    padding-inline: 3px;
+    margin-left: 0;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,73 @@
+/* Agent identity settings, independent of the selected project. */
+.configAside.agentWide :is(.scopeHeading,#profileTabs,.addConfig) { display:none; }
+.policyChoices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:12px; }
+.policyChoices button {
+  border-radius:9px; padding:13px 7px; gap:7px; color:#414752;
+  font-weight:600; font-size:14px; border:1px solid #e1e3e8;
+}
+.policyChoices button span { font-size:12px; font-weight:400; }
+.policyChoices button[aria-pressed=true] { color:#10684e; border-color:#36a480; background:#effbf6; }
+.policyHint { color:#686e78; font-size:13px; margin:10px 0 0; line-height:1.7; }
+.policyHint.caution { color:#9e561d; }
+#accessPreset { width:160px; }
+.policyRules { margin-top:10px; padding:4px 14px; border-radius:10px; background:#f7f8fa; }
+.policyRules label { display:flex; align-items:center; justify-content:space-between; padding:6px 0; font-size:13px; }
+.policyRules label + label { border-top:1px solid var(--line); }
+.configDialog .policyRules select[data-rule] { width:102px; padding:4px 8px; background:white; }
+:is(.workStatus,.pill,.status).planning,.fgStatus[data-state=planning] { color:#5357a0; }
+.status.planning { background:#eeeeff; }
+:is(.workStatus,.pill,.status).permission,.fgStatus[data-state=permission] { color:#9c5c0a; }
+.status.permission { background:#fff1d7; }
+:is(.workStatus,.pill,.status).blocked,.fgStatus[data-state=blocked] { color:#a24430; }
+.status.blocked { background:#fff1ea; }
+.fgNode:is([data-state=permission],[data-state=blocked]) { border-color:#ebae55; }
+.fgNode[data-state=planning] { border-color:#a4a7dd; }
+
+.runCard {
+  width:min(520px,100%); margin-top:11px; background:white; border:1px solid #dfe3e7;
+  border-radius:13px; overflow:hidden; box-shadow:0 2px 6px #222b3606;
+  font-size:13px; line-height:1.55; color:var(--ink); text-align:left;
+}
+dialog .runCard { width:100%; }
+.runCard > header, .runCard > footer, .permitInfo div { display:flex; align-items:center; gap:10px; }
+.runCard > header { padding:12px 16px; background:linear-gradient(110deg,#f2f9f7,#fbfaf5); }
+.runCard strong { font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+.runCard small { display:block; font-size:12px; line-height:1.6; color:#666d78; font-weight:400; }
+.runCard ol { padding:4px 16px; margin:0; }
+.runCard li {
+  display:grid; align-items:center; gap:3px 8px; padding:8px 0;
+  grid-template-columns:20px minmax(0,1fr) 20px 62px;
+}
+.runCard li + li { border-top:1px solid #f0f0f3; }
+.runCard li b { font-weight:500; overflow-wrap:anywhere; }
+.runCard li span:first-child { color:#878b94; font:12px ui-monospace,Consolas,monospace; }
+.runCard li small { grid-column:2/-1; }
+.runCard > footer { justify-content:flex-end; gap:8px; padding:11px 14px; border-top:1px solid var(--line); flex-wrap:wrap; }
+.runCard > footer :is(.textBtn,.danger) { margin-right:auto; }
+.runCard > footer button { padding:7px 11px; font-size:13px; white-space:nowrap; line-height:1.4; gap:5px; }
+.runCard > footer .textBtn { color:#58636e; padding-inline:3px; }
+.runCard p { margin:0; padding:12px 16px; line-height:1.65; font-size:13px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.runCard .planNote { margin:6px 14px 10px; background:#f7f8fa; border-radius:8px; }
+.permitCard { border-color:#efdcbc; }
+.permitCard > header { color:#754b12; background:linear-gradient(105deg,#fff5e3,#fffaf2); }
+.permitCard > header i { color:#a66616; }
+.permitInfo { padding:12px 15px; overflow-wrap:anywhere; }
+.permitInfo code { display:block; background:#f4f5f7; border-radius:7px; padding:9px 12px; margin-bottom:9px; }
+.permitInfo div { font-size:12px; color:#414853; gap:7px; margin-bottom:5px; }
+@container workspace (max-width:540px) {
+  .runCard > header { padding:9px 10px; gap:6px; }
+  .runCard > header img { width:26px; height:26px; }
+  .runCard ol { padding:4px 10px; }
+  .runCard li { grid-template-columns:16px minmax(0,1fr) 20px 40px; gap:3px 5px; font-size:12px; }
+  .permitInfo { padding:10px; }
+  .runCard > footer { padding:10px 8px; gap:4px; }
+  .runCard > footer button { padding:7px 6px; font-size:12px; }
+  .runCard > footer button i { display:none; }
+}
+@media (max-width:480px) {
+  #configTabs button { padding-inline:4px; }
+  #configTabs button :is(i,small) { display:none; }
+  .policyChoices button { gap:4px; font-size:13px; padding-inline:3px; }
+  .policyChoices i { display:none; }
+  dialog .runCard > footer button { font-size:12px; padding:7px; }
+}

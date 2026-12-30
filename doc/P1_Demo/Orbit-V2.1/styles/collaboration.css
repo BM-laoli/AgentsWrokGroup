@@ -1,0 +1,532 @@
+/* Keep live work attached to the latest message from each participant. */
+.workStatus, .workTag, .advance, .backlog {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+}
+.workStatus { background: none; }
+.workStatus.queued, .pill.queued { color: #68738d; }
+.busyMark {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #c9cdff;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  animation: working 1.2s linear infinite;
+}
+@keyframes working { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .busyMark { animation: none; }
+}
+.workTag {
+  min-width: 0;
+  flex: 0 1 auto;
+  padding: 3px 7px;
+  gap: 7px;
+  background: #f5f6ff;
+  color: #4a51bb;
+  border-radius: 7px;
+  line-height: 18px;
+}
+.workTag .cut { max-width: 17em; }
+.workTag b { font-size: 11px; font-weight: 600; }
+.backlog {
+  color: #626c84;
+  padding-left: 8px;
+  border-left: 1px solid #d9dcee;
+  line-height: 13px;
+}
+.workTag:hover, .workTag[aria-expanded=true], .advance:hover {
+  background: #e8eaff;
+}
+.workTag:has(.queued, .paused, .asking, .review):not(:hover) {
+  background: #f5f6f9;
+  color: #5d6680;
+}
+.workTag[aria-expanded=true] > i, .jumpChat[aria-expanded=true] > i { transform: rotate(180deg); }
+.msg .hasWork { flex-wrap: wrap; row-gap: 5px; }
+.msg:has(.hasWork) .body { width: 100%; }
+.msg:has(.hasWork) .msgTools { top: -19px; }
+.agentJobs {
+  scroll-margin: 35px 0 12px;
+  margin: 8px 0;
+  border: 1px solid #e5e7f3;
+  border-radius: 11px;
+  padding: 2px 12px;
+  max-width: 570px;
+  background: #fcfcff;
+}
+.jobLine, .workItem {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 7px 0;
+}
+.jobLine + .jobLine, .workItem + .workItem { border-top: 1px solid #eff0f6; }
+.jobName {
+  text-align: left;
+  align-items: flex-start;
+  flex-direction: column;
+  font-size: 13px;
+  padding: 3px 5px;
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+.jobName b, .workItem b, .branchOwner b, .pinPerson b { font-weight: 550; }
+.advance, .materialLink {
+  border-radius: 6px;
+  color: var(--blue);
+  padding: 4px 7px;
+  background: #f0f1ff;
+}
+.jobLine .intervene { font-size: 12px; padding: 4px 9px; }
+
+/* Pinned assignments expand in place. The message composer stays available. */
+#pinList {
+  max-height: min(37dvh, 368px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: 9px auto 0;
+  max-width: 875px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 298px), 1fr));
+  gap: 9px;
+}
+#pinList[hidden] { display: none; }
+.pinRow {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 13px 6px;
+  gap: 5px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.pinRow.selected { border-color: #c9ceff; }
+.pinHeading, .pinActions, .pickPin, .pinPerson {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+.pickPin {
+  padding: 2px;
+  flex: 0 1 auto;
+  text-align: left;
+  line-height: 1.6;
+}
+.pickPin i { color: #a4adc1; }
+.pickPin[aria-pressed=true], .pickPin[aria-pressed=true] i, .pickPin:hover { color: var(--blue); }
+.pinHeading .meter { margin: 0 0 0 auto; gap: 6px; width: 24%; min-width: 50px; }
+.pinHeading .meter small { white-space: nowrap; font-size: 11px; }
+.pinPerson {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 4px 2px;
+  font-size: 12px;
+  color: #535d74;
+}
+.pinPerson b { color: var(--ink); width: 50px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pinPerson small { margin-left: auto; flex: none; }
+.pinMembers { flex: 1; }
+.pinActions { border-top: 1px solid #eef0f5; padding-top: 4px; flex-wrap: wrap; gap: 3px; }
+.pinActions small { margin-right: auto; font-size: 11px; }
+.pinActions .textBtn { color: #525bcc; gap: 3px; }
+.pinActions .textBtn i { display: none; }
+
+/* Related steps use numbers, independent assignments sit side by side. */
+.jobOwner, .materialLink {
+  padding: 0;
+  text-align: left;
+  min-width: 0;
+  justify-content: flex-start;
+  flex: 0 1 auto;
+  overflow-wrap: anywhere;
+}
+.materialLink:hover { background: transparent; color: var(--blue); }
+.workList, .branches { margin: 12px 0; font-size: 13px; }
+.workItem { padding-block: 9px; }
+.workItem small { display: block; }
+.stepNumber {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 21px;
+  width: 21px;
+  background: #f1f3fa;
+  color: #65708b;
+  border-radius: 50%;
+  font-size: 12px;
+}
+.workItem:has(.running) .stepNumber { background: var(--blue); color: white; }
+.workItem:has(.done) .stepNumber { color: #12815b; background: #e7f8f1; }
+.jobOwner { display: flex; align-items: center; width: 94px; gap: 7px; }
+.materialLink { background: none; }
+.branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 160px),1fr));
+  gap: 10px;
+}
+.branches section { background: #f8f9fd; padding: 11px 12px; border-radius: 10px; min-width: 0; }
+.branchOwner, .branchJob {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.branchOwner { margin-bottom: 8px; }
+.branchJob { padding: 6px 0; font-size: 12px; }
+.branchJob + .branchJob { border-top: 1px solid #eaedf5; }
+.branchJob .advance { margin-left: auto; }
+@media (max-width: 760px) {
+  .msg:has(.hasWork) .msgTools { top: -1px; }
+  .msg .title.hasWork { padding-right: 0; }
+  .msg .title.hasWork time { margin-right: 80px; }
+  .msg .title.hasWork .workTag { flex-basis: 100%; justify-content: flex-start; }
+  .workTag { max-width: 100%; gap: 5px; }
+  .workTag .cut { max-width: none; }
+  .workItem, .jobLine { gap: 7px; }
+  .jobOwner { width: 70px; font-size: 12px; gap: 4px; }
+  .jobLine .advance > i, .workItem .advance > i { display: none; }
+  .branches { grid-template-columns: 1fr; }
+  .agentJobs { padding: 2px 7px; }
+  .pinRow { padding-inline: 9px; }
+  .pinPerson { gap: 6px; }
+  .pinPerson b { width: 40px; }
+  .pinHeading .meter { width: auto; }
+}
+@media (max-width: 500px) {
+  .workItem { flex-wrap: wrap; }
+  .workItem .grow { min-width: 90px; }
+  .workItem .advance { margin-left: auto; }
+  .workItem small { font-size: 11px; }
+}
+
+/* The group keeps its own columns. Small bands draw attention to running work. */
+.collabSpace {
+  --muted-label: #757987;
+  --lane-pad: 22px;
+  --line-soft: #e7e8ed;
+  --active-ink: #14795f;
+  --active-bg: #e1f5ed;
+  container-type: inline-size;
+  background: #f7f8fa;
+  color: #22252f;
+  scrollbar-width: thin;
+}
+.boardTools, .phaseFilters, .phaseFilter, .laneMain, .laneMeta, .laneProgress,
+.entryState, .entryPerson, .laneNotice span {
+  display: flex;
+  align-items: center;
+}
+.boardTools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: space-between;
+  background: white;
+  padding: 10px var(--lane-pad);
+  gap: 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.boardTools .primary {
+  padding: 7px 13px;
+  gap: 6px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: .1px;
+  white-space: nowrap;
+}
+.phaseFilters {
+  margin-right: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 4px;
+}
+.phaseFilter {
+  font-size: 13px;
+  color: #555967;
+  padding: 6px 10px;
+  white-space: nowrap;
+  gap: 6px;
+  border-radius: 7px;
+  min-width: auto;
+  flex-shrink: 0;
+}
+.phaseFilter > span:last-child { font-size: 12px; color: var(--muted-label); }
+.phaseFilter[aria-pressed=true] {
+  font-weight: 550;
+  background: #eef0f4;
+  color: #202433;
+}
+.phaseFilter:focus-visible { outline-offset: -3px; }
+.phaseFilter[data-phase=done] i { color: #7275c9; }
+.jobMark {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.inProgress {
+  border: 1.5px solid #17906f;
+  background: conic-gradient(#17906f 0 48%, transparent 48%);
+  background-clip: content-box;
+  padding: 1px;
+}
+.pendingJob { border: 1.5px dashed #8c94a3; }
+.viewSwitch {
+  background: #f0f1f4;
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 7px;
+  gap: 2px;
+}
+.viewSwitch button {
+  font-size: 12px;
+  color: #666976;
+  font-weight: 500;
+  border-radius: 5px;
+  padding: 4px 9px;
+  gap: 5px;
+  line-height: 18px;
+}
+.viewSwitch button[aria-pressed=true] {
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 1px 3px #15192520, 0 0 0 1px #14152205;
+}
+.collabSpace.graphSpace { display: flex; flex-direction: column; overflow: hidden; }
+.graphSpace .boardTools { justify-content: flex-start; flex: none; flex-wrap: wrap; }
+.graphPicker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 5px 7px;
+  max-width: min(40%, 320px);
+  border-radius: 6px;
+  gap: 6px;
+  font-size: 13px;
+}
+.graphPicker b { font-weight: 550; }
+.graphPicker:hover { background: #f4f5f7; }
+.graphPicker:focus-within { outline: 2px solid #78af9a; }
+.graphPicker select { cursor: pointer; opacity: 0; position: absolute; inset: 0; height: 100%; width: 100%; }
+.graphLinks { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.graphLinks .intervene { font-size: 12px; }
+.laneGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 296px), 1fr));
+  align-items: start;
+  gap: 24px 18px;
+  padding: 18px var(--lane-pad) 24px;
+}
+.lane {
+  scroll-margin-top: 72px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+}
+.lane:only-child { grid-column: 1 / -1; width: min(100%, 740px); }
+.laneMain { gap: 6px; }
+.laneTitle {
+  flex: 1;
+  justify-content: flex-start;
+  padding: 0;
+  font-weight: 600;
+  text-align: left;
+  font-size: 15px;
+  gap: 8px;
+  line-height: 24px;
+}
+.laneTitle:hover { background: transparent; color: var(--blue); }
+.laneSymbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  background: #e8eaff;
+  color: #5558cf;
+  border-radius: 7px;
+}
+.laneSymbol.parallelMark { background: #ffedd8; color: #b66521; }
+.laneProgress {
+  gap: 6px;
+  font: 500 12px/1.5 system-ui, sans-serif;
+  color: #626876;
+  font-variant-numeric: tabular-nums;
+}
+.miniRing {
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  background: conic-gradient(#696de4 var(--fraction), #dadde7 0);
+  mask: radial-gradient(circle, transparent 4px, black 4.7px);
+}
+.laneMeta {
+  margin: 6px 0 0 1px;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--muted-label);
+}
+.separator { padding: 0 6px; }
+.laneIcon, .laneJoin {
+  color: #626979;
+  font-weight: 500;
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 5px;
+  gap: 3px;
+}
+.laneJoin { padding: 3px 5px; }
+.laneJoin:hover, .laneIcon:hover { color: var(--blue); background: #e8ebf7; }
+.laneNotice {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 9px 12px;
+  color: #935918;
+  background: #fff3de;
+  font-size: 13px;
+}
+.laneNotice span { margin-left: auto; font-size: 12px; gap: 3px; }
+.boardEntry {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid #e5e7ec;
+  background: white;
+  box-shadow: 0 1px 2px #19223906, 0 2px 5px #19223903;
+  overflow: hidden;
+  transition: border-color .15s, box-shadow .15s;
+}
+.boardEntry:hover, .boardEntry:focus-within {
+  border-color: #c8cdda;
+  box-shadow: 0 2px 7px #1e28450d;
+}
+.entryState {
+  color: var(--muted-label);
+  gap: 6px;
+  padding: 9px 13px 0;
+  min-height: 26px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.entryState > i { color: #777c94; }
+.boardEntry[data-phase=done] .entryState > i { color: #6867bf; }
+.boardEntry[data-phase=running] { border-color: #d6e9e2; }
+.boardEntry[data-phase=running] .entryState {
+  padding: 4px 13px;
+  background: var(--active-bg);
+  color: var(--active-ink);
+}
+.boardEntry[data-phase=running]:hover { border-color: #a8d5c2; }
+.entryState .advance {
+  color: inherit;
+  border-radius: 4px;
+  margin: 0 -5px 0 auto;
+  padding: 1px 5px;
+  gap: 2px;
+  font-size: 11px;
+  background: transparent;
+  z-index: 1;
+}
+.entryState .advance:hover { background: #c8ebde; color: #095842; }
+.entryState .inProgress {
+  border: 1.5px solid #91cbb4;
+  border-top-color: #128563;
+  border-left-color: #128563;
+  background: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entryState .inProgress { animation: working 1.3s linear infinite; }
+}
+.depends { font-size: 12px; color: #777f8e; }
+.depends::before { content: "·"; padding-right: 6px; }
+.entryBody {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  padding: 9px 13px 13px;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.entryBody:hover { background: transparent; }
+.entryBody:focus-visible { outline-offset: -3px; }
+.entryBody::after { content: ""; position: absolute; inset: 0; }
+.entryBody strong { font-weight: 550; font-size: 14px; overflow-wrap: anywhere; }
+.boardEntry[data-phase=running] .entryBody { padding-block: 12px 14px; }
+.jobIndex {
+  flex: none;
+  color: #8a90a1;
+  font: 500 12px/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.entryPerson { white-space: nowrap; flex: none; margin-left: auto; gap: 5px; font-size: 12px; color: #565c69; }
+.entryPerson .cut { max-width: 6em; }
+.nextJobs { margin: 0 13px; padding: 5px 0 8px; border-top: 1px solid #edeff3; }
+.nextJob {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 12px;
+  color: #515869;
+  position: relative;
+  padding: 5px 2px;
+  border-radius: 5px;
+}
+.nextJob i { color: #9fa4b3; }
+.nextJob small { margin-left: auto; font-size: 11px; white-space: nowrap; }
+.finishedWork { padding: 0 var(--lane-pad) 20px; }
+.finishedWork summary { cursor: pointer; font-size: 13px; color: #757b87; margin-bottom: 10px; }
+.finishedWork summary span { margin-left: 4px; }
+@container (max-width: 750px) {
+  .boardTools { gap: 8px; }
+  .graphPicker { max-width: 32%; }
+  .graphSpace .laneProgress { display: none; }
+}
+@container (max-width: 690px) {
+  .laneGrid, .boardTools, .finishedWork { --lane-pad: 14px; }
+  .laneGrid { gap: 20px 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr)); }
+  .phaseFilter { padding: 5px 7px; }
+  .laneTitle { font-size: 14px; }
+  .boardTools .primary { padding: 6px 9px; }
+  .entryBody strong { font-size: 13px; }
+  .entryState { padding-inline: 10px; }
+  .entryBody { padding-inline: 10px; gap: 6px; }
+  .entryPerson .cut { max-width: 4.5em; }
+}
+@container (max-width: 630px) {
+  .boardTools { flex-wrap: wrap; }
+  .phaseFilters { flex: 1 0 100%; order: 3; }
+  .viewSwitch button { padding: 4px 10px; }
+  .graphSpace .boardTools .status { display: none; }
+  .graphSpace .graphPicker { flex: 1; max-width: none; }
+  .graphPicker i:first-child { display: none; }
+  .graphLinks { gap: 3px; }
+  .lane { scroll-margin-top: 100px; }
+}
+@container (max-width: 520px) {
+  .boardTools { gap: 7px; }
+  .phaseFilters { gap: 1px; }
+  .phaseFilter { gap: 4px; font-size: 12px; padding: 5px 6px; }
+  .graphSpace .boardTools .viewSwitch { order: 1; }
+  .graphSpace .boardTools .graphLinks { order: 2; }
+  .graphSpace .boardTools .graphPicker { order: 3; flex: 0 1 auto; max-width: 70%; }
+  .graphSpace .boardTools .status { display: flex; order: 4; }
+  .graphPicker i:first-child { display: inline-flex; }
+  .laneGrid { padding-top: 14px; }
+  .lane { gap: 8px; }
+  .entryBody strong { font-size: 14px; }
+}

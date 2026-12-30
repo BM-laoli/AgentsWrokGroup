@@ -1,0 +1,248 @@
+/* Agent library and model catalog share the same top-level navigation. */
+.libraryTools { justify-content: flex-start; flex-wrap: wrap; }
+.libraryTools .primary { margin-left: auto; }
+#scopeFilter { max-width: 126px; padding: 6px 9px; border-radius: 7px; font-size: 13px; }
+.rosterLine {
+  grid-template-columns: minmax(138px, 1.35fr) minmax(125px, 1fr) minmax(155px,1.3fr) minmax(48px,.65fr) minmax(66px,.75fr) 20px;
+}
+.rosterLine .scopeCol, .rosterLine .model, .rosterLine .skillCol, .vendorTitle,
+.modelRow, .modelFlags, .demoNote, .capChecks, .capChecks label, .configTitle, .agentMark,
+.scopeHeading, .pathPreview, .settingRow, .modelStrip, .effort, .skillHead, .configSummary > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+.rosterLine small { font-size: 12px; }
+.rosterLine .model { color: #343640; }
+.rosterHead .model { color: inherit; }
+.configTag, .modelFlags span {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  background: #f1edff;
+  color: #674ca4;
+  flex: none;
+  white-space: nowrap;
+}
+.configTag.shared { background: #edf6f2; color: #2f735d; }
+.providerMark {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  font: 600 15px/1 system-ui,sans-serif;
+  color: white;
+  flex: none;
+}
+.vendorPage { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(200px,20%,280px) 1fr; }
+.vendorMenu { padding: 16px 12px; overflow: auto; border-right: 1px solid var(--line); background: #fcfcfd; }
+.vendorMenu > .between { padding-left: 10px; color: #696c77; font-size: 12px; margin-bottom: 7px; }
+.vendorMenu .outline { width: 100%; margin-top: 14px; }
+.vendorPage button { font-size: 13px; }
+.vendorItems button {
+  padding: 11px;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 11px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.vendorItems button[aria-pressed=true] { background: #edeff3; color: #15161a; }
+.vendorDetail { min-width: 0; padding: 28px clamp(18px,4vw,64px); overflow: auto; }
+.vendorInner { margin: auto; max-width: 930px; }
+.vendorTitle { gap: 14px; }
+.vendorTitle .providerMark, .modelStrip .providerMark { width: 40px; height: 40px; font-size: 21px; border-radius: 11px; }
+.vendorTitle h2 { margin-bottom: 3px; }
+.connection { background: #f8f9fa; border: 1px solid #eff0f2; margin: 22px 0 32px; padding: 6px 18px; border-radius: 10px; }
+.connection div { display: flex; align-items: baseline; padding: 9px 0; gap: 20px; font-size: 13px; }
+.connection div + div { border-top: 1px solid var(--line); }
+.connection span { width: 74px; color: #73777f; flex: none; }
+.connection code, .pathPreview code, .skillPath { font: 12px/1.6 Consolas, monospace; overflow-wrap: anywhere; }
+.vendorSubtitle h3 small { margin-left: 6px; }
+.modelRows { margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.modelRow { width: 100%; border-radius: 0; padding: 15px 18px; text-align: left; gap: 18px; }
+.modelRow + .modelRow { border-top: 1px solid var(--line); }
+.modelRow b { font-size: 14px; font-weight: 550; margin-bottom: 2px; }
+.modelRow > small { width: 75px; text-align: right; flex: none; }
+.modelRow > i { color: var(--muted); }
+.modelFlags { gap: 5px; }
+.modelFlags span { color: #595d69; background: #f1f2f6; }
+.demoNote { align-items: flex-start; font-size: 12px; color: #777c88; line-height: 1.8; }
+.demoNote i { margin-top: 3px; }
+.vendorDialog { width: min(535px, 94vw); }
+.vendorDialog small { line-height: 1.8; }
+.modelSection { padding-top: 18px; margin-top: 16px; border-top: 1px solid var(--line); }
+.configLabel { display: block; margin: 18px 0 8px; font-size: 13px; }
+.capChecks { gap: 22px; margin-bottom: 6px; }
+.capChecks label { gap: 6px; cursor: pointer; font-size: 13px; }
+.capChecks input { margin: 0; }
+.removeConfig { margin: 14px 0 0; font-size: 12px; }
+.configSummary { background: #f7f8fa; padding: 12px; border-radius: 9px; font-size: 12px; }
+.configSummary > div + div { margin-top: 8px; }
+.configSummary span { overflow-wrap: anywhere; color: #595e6d; }
+.configSummary b { flex: none; }
+.checklist .member:has(:disabled) { opacity: .55; }
+
+/* Fixed actions and independently scrollable configuration and detail panes. */
+dialog.configDialog {
+  width: min(880px, 94vw);
+  height: min(708px, 93dvh);
+  max-height: none;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.configDialog::backdrop { background: #171f2b3d; backdrop-filter: blur(2px); }
+.configDialog form { padding: 0; display: flex; flex-direction: column; height: 100%; }
+.configDialog form > header {
+  margin: 0;
+  padding: 10px 16px 10px 23px;
+  border-bottom: 1px solid var(--line);
+}
+.configDialog form > footer {
+  margin: 0;
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  position: static;
+  align-items: center;
+}
+#configFoot { margin-right: auto; }
+.configDialog .error:not(:empty) { padding: 9px 18px; margin: 0; background: #fff4f0; }
+.configDialog .error:empty { display: none; }
+.configLayout { flex: 1; display: grid; grid-template-columns: 205px 1fr; min-height: 0; }
+.configAside { padding: 22px 12px; background: #f9f9fb; border-right: 1px solid var(--line); overflow: auto; }
+.agentMark { gap: 11px; padding: 0 8px; margin-bottom: 22px; }
+.agentMark b { font-size: 15px; margin-bottom: 2px; }
+.configNav button, .addConfig {
+  width: 100%;
+  padding: 10px 11px;
+  font-size: 13px;
+  gap: 10px;
+  text-align: left;
+  justify-content: flex-start;
+  border-radius: 7px;
+  margin: 2px 0;
+  color: #535764;
+}
+.configNav button small { margin-left: auto; font-size: 11px; }
+.configNav button[aria-pressed=true] { background: #e9ebf0; color: var(--ink); font-weight: 550; }
+.scopeHeading { border-top: 1px solid #e6e7ea; padding: 14px 4px 5px 10px; justify-content: space-between; margin-top: 20px; color: var(--muted); font-size: 12px; }
+.rootPicker { display: grid; grid-template-columns: minmax(0,1fr) 120px; gap: 8px; }
+#profileTabs button[aria-pressed=true] { background: var(--mint); color: #146a51; }
+.addConfig { font-size: 12px; color: #757984; }
+#configBody { min-width: 0; padding: 23px 28px 18px; overflow: auto; scrollbar-width: thin; }
+.configTitle { justify-content: space-between; min-height: 26px; }
+.configTitle h3 { font-size: 15px; font-weight: 600; }
+.configTitle .primary { padding: 7px 11px; }
+#tpl { max-width: 160px; font-size: 12px; padding: 5px 9px; }
+.configDialog .swatches { margin-top: 10px; gap: 8px; }
+.configDialog .swatches button { padding: 4px; border-radius: 12px; }
+.configDialog .swatches .picked { background: #f2fbf8; border-color: #16966f; }
+.configPair, .modelPicker { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 16px; }
+.configPair .field { grid-row: 1; }
+.configPair input { grid-row: 2; }
+.configBreak { border-top: 1px solid var(--line); margin: 20px 0 7px; padding-top: 17px; }
+.configDialog label.field, .vendorDialog label.field { margin: 13px 0 6px; }
+.configDialog small { line-height: 1.65; }
+:is(.configDialog,.vendorDialog) :is(input:not([type=checkbox]):not([type=range]),select,textarea) {
+  padding: 8px 11px;
+  line-height: 1.6;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.configPills { display: flex; padding: 3px; gap: 2px; border-radius: 8px; background: #f0f1f4; }
+.configPills button { font-size: 12px; padding: 4px 10px; border-radius: 6px; color: #676c78; }
+.configPills button[aria-pressed=true] { background: white; color: #191b22; box-shadow: 0 1px 3px #0b1f3715; }
+.pathPreview { color: #515866; padding: 8px 10px; background: #f6f7f9; margin-top: 8px; border-radius: 7px; }
+.pathPreview i { color: #a67a39; }
+.settingRow { margin-top: 12px; justify-content: space-between; font-size: 13px; cursor: pointer; }
+.settingRow small { display: block; margin-top: 3px; }
+input.toggleSwitch[type=checkbox] {
+  appearance: none; flex: none; width: 31px; height: 18px; padding: 2px;
+  border-radius: 15px; cursor: pointer; background: #c7cad3; margin: 0;
+}
+.toggleSwitch::before { content: ""; display: block; background: white; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 1px 3px #0002; }
+input.toggleSwitch:checked { background: #159773; }
+.toggleSwitch:checked::before { transform: translateX(13px); }
+.modelStrip { padding: 15px; gap: 12px; border-radius: 10px; background: #f6f8fa; margin-top: 18px; }
+.modelStrip b { font-weight: 550; }
+.paramRow { padding-block: 11px 16px; font-size: 13px; border-bottom: 1px solid var(--line); }
+.effort { margin-top: 11px; }
+.effort button { font-size: 13px; padding: 8px; border: 1px solid var(--line); flex: 1; color: #5d626e; border-radius: 7px; }
+.effort button[aria-pressed=true] { color: var(--green); background: #effaf6; border-color: #51ae91; font-weight: 550; }
+#tempValue { padding: 3px 10px; background: #f2f3f6; border-radius: 5px; font-variant-numeric: tabular-nums; }
+#tempRange { padding: 0; margin: 12px 0 5px; accent-color: var(--green); cursor: pointer; }
+.configDialog .demoNote { margin-top: 19px; }
+.configHint { font-size: 13px; margin-top: 8px; color: #686e7b; }
+.skillList { margin-top: 18px; }
+.skillEmpty { width: 100%; min-height: 146px; flex-direction: column; gap: 10px; border: 1px dashed #ccd2dd; color: #606876; font-size: 13px; }
+.skillRow { margin-bottom: 9px; border: 1px solid var(--line); border-radius: 9px; }
+.skillHead { padding-right: 14px; }
+.skillHead button { flex: 1; min-width: 0; justify-content: flex-start; text-align: left; font-size: 13px; padding: 13px; }
+.skillEditor { padding: 0 16px 12px; border-top: 1px solid var(--line); }
+.skillPath { display: block; margin-top: 7px; color: var(--muted); }
+.skillEditor .danger { font-size: 12px; margin-top: 6px; }
+#skillBody { font-family: Consolas, monospace; }
+
+@container workspace (max-width: 830px) {
+  .rosterLine { grid-template-columns: minmax(130px,1fr) minmax(124px,.9fr) minmax(140px,1.4fr) 52px 18px; gap: 10px; }
+  .rosterLine .groupCol { display: none; }
+  .vendorDetail { padding: 18px; }
+  .modelFlags { display: none; }
+}
+@container workspace (max-width: 680px) {
+  .rosterLine { grid-template-columns: minmax(110px,1.2fr) minmax(100px,1fr) minmax(60px,.65fr) 18px; }
+  .rosterLine .skillCol { display: none; }
+  .rosterLine .scopeCol { grid-area: 1/3; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .rosterLine .model { grid-area: 1/2; font-size: 12px; }
+  .rosterLine .providerMark { display: none; }
+  .libraryTools .agentSearch { flex: 1; width: auto; min-width: 110px; }
+  #scopeFilter { max-width: 104px; }
+  .vendorPage { display: flex; flex-direction: column; }
+  .vendorMenu { padding: 4px 10px 7px; border-right: none; border-bottom: 1px solid var(--line); flex: none; }
+  .vendorMenu .outline { display: none; }
+  .vendorMenu > .between { padding-left: 5px; margin: 0; }
+  .vendorItems { display: flex; overflow-x: auto; }
+  .vendorItems button { width: auto; padding: 5px 7px; gap: 5px; }
+  .vendorItems small { display: none; }
+  .vendorItems .providerMark { width: 21px; height: 21px; font-size: 12px; border-radius: 6px; }
+  .vendorDetail { padding: 14px; }
+  .vendorTitle { gap: 9px; }
+  .vendorTitle h2 { font-size: 15px; }
+  .vendorPage button { font-size: 12px; }
+  .connection { margin-block: 14px 22px; padding-inline: 12px; }
+  .connection div { gap: 6px; font-size: 12px; }
+  .connection span { width: 62px; }
+  .modelRow { padding: 12px; gap: 6px; }
+}
+@container workspace (max-width: 485px) {
+  .libraryTools { padding: 10px 12px; gap: 6px; }
+  .libraryTools .agentSearch { flex: 1 1 100%; }
+  .rosterLine { padding-inline: 12px; gap: 6px; grid-template-columns: minmax(102px,1fr) minmax(91px,1fr) 62px 16px; }
+  .rosterLine .row { gap: 6px; }
+  .rosterLine .row > svg { width: 29px; height: 29px; }
+  .rosterLine .scopeCol small { font-size: 10px; }
+}
+@media (max-width: 760px) {
+  dialog.configDialog { width: 100vw; max-width: 100vw; height: 100dvh; border-radius: 0; }
+  .configDialog form > header, .configDialog form > footer { padding: 9px 13px; }
+  .configLayout { display: flex; flex-direction: column; }
+  .configAside { flex: none; padding: 5px 12px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px; border: none; border-bottom: 1px solid var(--line); }
+  #configIdentity, .scopeHeading { display: none; }
+  #configTabs { grid-column: 1/-1; }
+  #configTabs button { flex: 1; justify-content: center; }
+  .configNav { display: flex; overflow-x: auto; gap: 4px; }
+  .configNav button, .addConfig { width: auto; padding: 7px; font-size: 12px; gap: 5px; white-space: nowrap; }
+  #profileTabs button { max-width: 170px; }
+  #configBody { flex: 1; padding: 14px 16px; }
+  .configDialog .swatches { gap: 2px; }
+  .configDialog .swatches button { padding: 2px; border-radius: 9px; }
+  .configDialog .swatches svg { width: 28px; height: 28px; }
+  .configPair,.modelPicker { column-gap: 9px; }
+  .configDialog .configTitle h3 { font-size: 14px; }
+  .configPills button { padding: 5px 8px; }
+  .capChecks { gap: 11px; }
+  .vendorDialog form { padding: 15px; }
+}
